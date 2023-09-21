@@ -5,6 +5,8 @@ WORKDIR /source
 COPY . . 
 
 RUN useradd -u 1000 service                                                     \
+ && apt-get update && apt-get -y --no-install-recommends install                \
+        cmake                                                                   \
  && ./build.sh -b                                                               \
  && ./build.sh -f                                                               \
  && mkdir -p /build/usr/bin                                                     \

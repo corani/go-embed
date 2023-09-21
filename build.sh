@@ -49,6 +49,7 @@ function build_service {
 }
 
 function docker_build {
+    do_echo git submodule update --init --recursive
     do_echo docker build . -t go-embed:latest
 
     echo "[INFO] Run with:"
