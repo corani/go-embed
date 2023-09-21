@@ -1,0 +1,3 @@
+[submodule "go-bert.cpp"]
+	path = go-bert.cpp
+	url = https://github.com/go-skynet/go-bert.cpp
