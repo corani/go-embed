@@ -31,6 +31,11 @@ function do_echo {
 
 function build_gobert {
     do_echo git submodule update --init --recursive
+
+    if ! grep -q "temporary workaround" ./go-bert.cpp/gobert.cpp; then
+        do_echo git -C go-bert.cpp apply ../go-bert.patch
+    fi
+
     do_echo make -C ./go-bert.cpp libgobert.a
 }
 

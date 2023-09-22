@@ -1,0 +1,13 @@
+diff --git a/gobert.cpp b/gobert.cpp
+index c878cf1..0a8934c 100644
+--- a/gobert.cpp
++++ b/gobert.cpp
+@@ -42,6 +42,8 @@ int bert_embeddings(void* params_ptr, void* state_pr, float * res_embeddings) {
+     bert_ctx * bctx = st->model;
+ 
+     int N = bert_n_max_tokens(bctx);
++    N *= 2;     // temporary workaround
++
+     // tokenize the prompt
+     std::vector<bert_vocab_id> tokens(N);
+     int n_tokens;
